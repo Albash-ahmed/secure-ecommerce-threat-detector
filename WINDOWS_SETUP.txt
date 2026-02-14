@@ -1,0 +1,68 @@
+# WINDOWS SETUP - FIXED
+
+## Requirements
+1. Python 3.8+ (https://www.python.org/downloads/)
+2. Node.js 14+ (https://nodejs.org/)
+
+## CORRECT INSTALLATION STEPS
+
+### Step 1: Extract
+- Extract ZIP to any folder
+- Example: E:\ecommerce-platform
+
+### Step 2: First Time Setup
+1. **Right-click** on **1-setup.bat**
+2. Click **"Run as Administrator"**
+3. Wait for installation (2-3 minutes)
+4. Should say "SETUP COMPLETE!"
+
+### Step 3: Start Servers
+1. **Double-click:** **2-start-servers.bat**
+2. Two windows open (Backend & Frontend)
+3. Wait 30 seconds
+
+### Step 4: Access
+- Open browser: http://localhost:3000
+- Login: admin / Admin@123
+
+## IMPORTANT
+- DO NOT move/rename folders inside ecommerce-platform
+- DO NOT close terminal windows while using
+- Run **1-setup.bat** only ONCE
+- Run **2-start-servers.bat** every time you want to use
+
+## Access Control
+
+**LOCAL ONLY (Default - Safe)**
+- Only you can access
+- URL: localhost:3000
+
+**Network Access (Let others access)**
+1. Open: backend/app.py
+2. Find last line: `app.run(debug=True, host='0.0.0.0', port=5000)`
+3. Change `host='0.0.0.0'`
+4. Save file
+5. Get your IP: CMD → `ipconfig` → Find IPv4
+6. Share: http://YOUR_IP:3000
+
+⚠️ Only on trusted WiFi!
+
+## Stop Servers
+Close both terminal windows (Backend & Frontend)
+
+## Troubleshooting
+
+**"No such file or directory"**
+- You didn't extract the ZIP properly
+- Make sure you see folders: backend, frontend
+
+**Port in use**
+CMD:
+```
+netstat -ano | findstr :5000
+taskkill /PID [number] /F
+```
+
+**Python/Node not found**
+- Install and restart computer
+- During Python install: CHECK "Add to PATH"
